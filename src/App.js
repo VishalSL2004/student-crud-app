@@ -1,24 +1,47 @@
 import logo from './logo.svg';
 import './App.css';
+import { Container, Typography } from '@mui/material';
+import StudentForm from './components/StudentForm';
+import StudentList from './components/StudentList';
+import { deleteStudent, getStudents, updateStudent } from './services/studentService';
+import { useEffect, useState } from 'react';
 
 function App() {
+
+  const[students, setStudents] = useState([]);
+
+  useEffect(()=>{
+    fetchStudents();
+  },[])
+
+  const fetchStudents = async() =>{
+    const response = await getStudents();
+    setStudents(response.data);
+  }
+
+  
+
+  const deleteStudentData = async(id) =>{
+    await deleteStudent(id);
+    fetchStudents();
+  }
+
+  const editStudentData = async(student) => {
+    await updateStudent(student.id, student);
+    fetchStudents();
+  }
+
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Container maxWidth="md">
+      <Typography variant='h4' sx={{mt:3, mb:3}}>Student CRUD Application</Typography>
+      <StudentForm />
+      <StudentList 
+      students={students} 
+      deleteStudentData={deleteStudentData} 
+      editStudentData={editStudentData}/>
+
+    </Container>
   );
 }
 
