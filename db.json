@@ -1,14 +1,25 @@
 {
   "students": [
     {
-      "id": 1,
-      "name": "Vishal",
-      "course": "React"
+      "name": "vishal",
+      "course": "java",
+      "id": "V8FB3qQFvsQ"
     },
     {
-      "id": 2,
-      "name": "Rahul",
-      "course": "Java"
+      "name": "vishal",
+      "course": "java",
+      "id": "W6ZVtYXd6ps"
+    },
+    {
+      "name": "Santhosh",
+      "course": "Python",
+      "id": "-pX7O38iIHg"
+    },
+    {
+      "name": "Shalini",
+      "course": "Java",
+      "id": "AHkaiuBKytg"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -3,31 +3,43 @@ import './App.css';
 import { Container, Typography } from '@mui/material';
 import StudentForm from './components/StudentForm';
 import StudentList from './components/StudentList';
-import { deleteStudent, getStudents, updateStudent } from './services/studentService';
+import { addStudent, deleteStudent, getStudents, updateStudent } from './services/studentService';
 import { useEffect, useState } from 'react';
 
 function App() {
 
   const[students, setStudents] = useState([]);
+  const[editingStudent, setEditingStudent] = useState(null);
 
   useEffect(()=>{
     fetchStudents();
   },[])
 
   const fetchStudents = async() =>{
-    const response = await getStudents();
-    setStudents(response.data);
+    try{
+      const response = await getStudents();
+    setStudents(response?.data);
+    }catch(err){
+      console.log(err);
+    }
   }
 
-  
-
-  const deleteStudentData = async(id) =>{
-    await deleteStudent(id);
+  const addStudentsData = async(student)=>{
+    await addStudent(student);
     fetchStudents();
   }
 
-  const editStudentData = async(student) => {
-    await updateStudent(student.id, student);
+  const updateStudentData = async(student)=>{
+    await updateStudent(
+      student.id,
+      student
+    )
+    setEditingStudent(null);
+    fetchStudents();
+  }
+
+  const deleteStudentData = async(id) =>{
+    await deleteStudent(id);
     fetchStudents();
   }
 
@@ -35,12 +47,11 @@ function App() {
   return (
     <Container maxWidth="md">
       <Typography variant='h4' sx={{mt:3, mb:3}}>Student CRUD Application</Typography>
-      <StudentForm />
+      <StudentForm addStudentsData={addStudentsData} editingStudent={editingStudent} updateStudentData={updateStudentData}/>
       <StudentList 
       students={students} 
       deleteStudentData={deleteStudentData} 
-      editStudentData={editStudentData}/>
-
+      editStudentData={setEditingStudent}/>
     </Container>
   );
 }
